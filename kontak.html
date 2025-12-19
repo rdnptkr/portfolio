@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak | Portofolio Ramadhan Putra Akbar</title>
+  <meta name="description" content="Hubungi Ramadhan Putra Akbar melalui email, Instagram, Letterboxd, atau WhatsApp. Tersedia formulir kontak sederhana." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Garis dekoratif atas -->
+  <hr class="top-line" role="presentation" />
+
+  <header>
+    <nav class="menu" aria-label="Navigasi utama">
+      <a href="home.html">Home</a> |
+      <a href="profil.html">Profil</a> |
+      <a href="about.html">About</a> |
+      <a href="gallery.html">Gallery</a> |
+      <a href="tugas.html">Tugas</a> |
+      <a href="kontak.html" aria-current="page">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- Garis dekoratif bawah -->
+  <hr class="bottom-line" role="presentation" />
+
+  <main class="content">
+    <h1>Hubungi Saya</h1>
+    <p>
+      Terima kasih sudah mengunjungi website saya!
+      Jika ada pertanyaan, kerja sama, atau sekadar ingin berdiskusi, silakan hubungi saya melalui kontak di bawah ini:
+    </p>
+
+    <div class="contact-info">
+      <p><strong>Email:</strong> <a href="mailto:putra10akbar@gmail.com">putra10akbar@gmail.com</a></p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/rdnptkr" target="_blank" rel="noopener noreferrer">@rdnptkr</a></p>
+      <p><strong>Letterboxd:</strong> <a href="https://letterboxd.com/" target="_blank" rel="noopener noreferrer">Ramadhan Putra Akbar</a></p>
+      <p><strong>WhatsApp:</strong> <a href="https://wa.me/6285777965559?text=Halo%20Ramadhan%2C%20saya%20melihat%20portofolio%20kamu!" target="_blank" rel="noopener noreferrer" aria-label="Chat via WhatsApp ke 6285777965559">Chat via WhatsApp</a></p>
+    </div>
+
+    <h2>Kirim Pesan</h2>
+    <!-- Catatan: method=post + mailto akan membuka aplikasi email pengguna -->
+    <form class="contact-form"
+          action="mailto:putra10akbar@gmail.com?subject=Kontak%20via%20Portofolio"
+          method="post"
+          enctype="text/plain"
+          autocomplete="on">
+      <div class="form-group">
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" name="Nama" placeholder="Tulis nama kamu…" autocomplete="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="Email" placeholder="Alamat email kamu…" autocomplete="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="Pesan" rows="5" placeholder="Tulis pesan di sini…" required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Kirim</button>
+    </form>
+
+    <p class="thankyou">Atau langsung hubungi saya melalui WhatsApp! 💬</p>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Ramadhan Putra Akbar — Portofolio Sederhana</p>
+  </footer>
+</body>
+</html>

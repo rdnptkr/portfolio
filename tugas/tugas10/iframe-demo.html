@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contoh Penggunaan IFRAME | Portofolio</title>
+  <style>
+    :root{
+      --blue:#0047ab; --red:#cc0f2e; --line:#e9ecef; --ink:#333; --muted:#6b7280;
+      --card:#fff; --radius:14px; --shadow:0 8px 24px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:Segoe UI,Arial,sans-serif; color:var(--ink); background:#f7f8fb;}
+    header{background:linear-gradient(90deg,var(--blue),var(--red)); color:#fff; padding:16px;}
+    header h1{margin:0; font-size:clamp(1.2rem,3.2vw,1.7rem)}
+    .wrap{display:grid; grid-template-columns: 380px 1fr; gap:16px; padding:16px; max-width:1200px; margin:0 auto;}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);}
+    .qa{padding:16px}
+    .qa h2{margin:0 0 8px; font-size:1.1rem; color:var(--blue)}
+    .qa ol{margin:10px 0 0 18px; padding:0}
+    .qa li{margin:8px 0}
+    .qa code{background:#f3f4f6; padding:2px 6px; border-radius:6px; font-family:ui-monospace,Consolas,monospace}
+    .viewer{overflow:hidden}
+    .bar{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-bottom:1px solid var(--line);}
+    .bar strong{color:var(--blue)}
+    .controls a{display:inline-block; padding:6px 10px; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:var(--blue); font-weight:700}
+    .controls a:hover{background:#f7faff}
+    iframe{width:100%; height:70vh; border:0; display:block}
+    footer{max-width:1200px; margin:10px auto 24px; color:var(--muted); text-align:center}
+    @media(max-width:900px){ .wrap{grid-template-columns:1fr} iframe{height:68vh} }
+    @media(max-width:520px){ iframe{height:64vh} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Contoh Penggunaan <code>&lt;iframe&gt;</code></h1>
+  </header>
+
+  <main class="wrap">
+    <!-- Panel kiri: Jawaban 1–3 -->
+    <section class="card qa" aria-labelledby="judul-qa">
+      <h2 id="judul-qa">Jawaban Teori (Nomor 1–3)</h2>
+      <ol>
+        <li><strong>1. Apa gunanya IFRAME?</strong><br/>
+          <em>IFRAME</em> digunakan untuk <u>menyematkan (embed)</u> konten HTML lain di dalam halaman saat ini tanpa meninggalkan halaman utama. Contoh: menampilkan halaman profil, peta, video YouTube, form, atau dokumen pihak ketiga di area tertentu.
+        </li>
+        <li><strong>2. Apa bedanya FRAME dan IFRAME?</strong><br/>
+          <ul>
+            <li><strong>FRAME/FRAMESET</strong>: model layout lama (HTML4) yang membagi layar menjadi beberapa bingkai tetap. <u>Sudah deprecated/obsolete</u> di HTML5, tidak dianjurkan lagi.</li>
+            <li><strong>IFRAME</strong>: <em>inline frame</em> yang menyisipkan halaman lain di dalam elemen HTML biasa. <u>Masih valid</u> di HTML5, bisa distyling dengan CSS, responsif, dan aman dengan atribut seperti <code>sandbox</code>, <code>referrerpolicy</code>, dan <code>allow</code>.</li>
+          </ul>
+        </li>
+        <li><strong>3. Tuliskan bentuk umum perintah IFRAME secara lengkap?</strong><br/>
+          Bentuk umum (atribut penting & opsional):
+          <pre><code>&lt;iframe
+  src="alamat-halaman.html"
+  name="namaFrame"
+  title="Deskripsi konten untuk aksesibilitas"
+  width="100%" height="500"
+  loading="lazy"
+  referrerpolicy="no-referrer"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen
+  sandbox="allow-same-origin allow-scripts allow-forms"&gt;
+&lt;/iframe&gt;</code></pre>
+          Keterangan singkat:
+          <ul>
+            <li><code>title</code>: wajib untuk aksesibilitas.</li>
+            <li><code>loading="lazy"</code>: tunda muat untuk performa.</li>
+            <li><code>sandbox</code>: batasi kemampuan konten (lebih aman).</li>
+            <li><code>allow</code>/<code>allowfullscreen</code>: izinkan fitur khusus (video, fullscreen, dst.).</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Panel kanan: Area tampilan iframe -->
+    <section class="card viewer">
+      <div class="bar">
+        <strong>Area Tampilan IFRAME</strong>
+        <div class="controls">
+          <!-- Tombol contoh: muat perkenalan (lokal) -->
+          <a href="perkenalan.html" target="content">Muat Perkenalan</a>
+          <!-- Tombol contoh lain: YouTube (opsional) -->
+          <a href="https://www.youtube.com/embed/dQw4w9WgXcQ" target="content" rel="noopener">YouTube</a>
+        </div>
+      </div>
+
+      <!-- IFRAME menampilkan perkenalan diri -->
+      <iframe
+        name="content"
+        src="perkenalan.html"
+        title="Perkenalan Ramadhan Putra Akbar"
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        sandbox="allow-same-origin allow-scripts allow-forms"
+        allowfullscreen>
+      </iframe>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Ramadhan Putra Akbar — Contoh IFRAME
+  </footer>
+</body>
+</html>

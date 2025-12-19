@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>List dengan Multi Level</title>
+  <style>
+    /* Custom bullet diamond kosong */
+    .diamond {
+      list-style: none; /* hilangkan bullet default */
+      padding-left: 20px; /* biar tetap rapi */
+    }
+    .diamond li::before {
+      content: "◇";   /* wajik kosong */
+      color: black;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h3>Komponen yang membangun sistem komputer</h3>
+  
+  <ol>
+    <li>Hardware
+      <ol type="a">
+        <li>Input Device
+          <ul>
+            <li>Mouse</li>
+            <li>Keyboard</li>
+            <li>Joystick</li>
+          </ul>
+        </li>
+        <li>Output Device
+          <ol type="i">
+            <li>Monitor</li>
+            <li>Printer</li>
+            <li>Speaker</li>
+          </ol>
+        </li>
+        <li>Process
+          <ul class="diamond">
+            <li>Central Processing Unit</li>
+          </ul>
+        </li>
+      </ol>
+    </li>
+
+    <li>Software
+      <ol type="a">
+        <li>Operating System
+          <ul class="diamond">
+            <li>Windows</li>
+            <li>Unix</li>
+            <li>Linux</li>
+          </ul>
+        </li>
+        <li>Programming Language
+          <ul>
+            <li>Delphi</li>
+            <li>Cobol</li>
+            <li>RPG</li>
+          </ul>
+        </li>
+        <li>Utility Program</li>
+      </ol>
+    </li>
+  </ol>
+
+</body>
+</html>

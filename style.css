@@ -1,0 +1,436 @@
+/* ================================
+   THEME VARIABLES (tetap merah & biru)
+=================================== */
+:root{
+  --blue:#0047ab;
+  --blue-600:#003a86;
+  --blue-050:#f2f6ff;
+  --red:#cc0f2e;       /* merah yang lebih elegan daripada pure red */
+  --red-600:#a30924;
+  --ink:#333;
+  --ink-2:#555;
+  --muted:#8a8a8a;
+  --line:#e9ecef;
+  --card:#ffffff;
+  --bg:#f7f8fb;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(0,0,0,.06);
+}
+
+/* ================================
+   RESET & BASE
+=================================== */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  color:var(--ink);
+  background: radial-gradient(1200px 800px at 10% -10%, #ffffff 20%, var(--bg) 60%, #eef2ff 100%);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  padding:24px;
+  line-height:1.7;
+}
+
+img{max-width:100%; height:auto; display:block}
+
+/* Fokus keyboard jelas */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:2px;
+  border-radius:8px;
+}
+
+/* Container kartu untuk konten utama biar keliatan “rapi & niat” */
+.content{
+  max-width: 920px;
+  margin: 16px auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 2.5vw, 28px);
+}
+
+/* Heading rapi */
+h1{ font-size: clamp(1.4rem, 3.8vw, 2rem); margin: 0 0 10px;}
+h2{ font-size: clamp(1.1rem, 2.6vw, 1.35rem); margin: 18px 0 8px; color: var(--blue-600);}
+p{ margin: 10px 0; color: var(--ink);}
+
+/* ================================
+   GARIS PEMBATAS ATAS/BAWAH
+=================================== */
+.top-line,.bottom-line{
+  border:none; height:4px; width: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--red));
+  margin: 8px auto 14px;
+  max-width: 920px; border-radius: 999px;
+}
+
+/* ================================
+   NAVIGASI (tetap merah & biru vibes)
+=================================== */
+.menu{
+  max-width: 920px;
+  margin: 0 auto 6px;
+  padding: 10px 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  background: linear-gradient(180deg, #fff, var(--blue-050));
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 6px);
+  box-shadow: var(--shadow);
+  color: var(--red);
+}
+.menu a{
+  text-decoration: none;
+  color: var(--red);
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 10px;
+  transition: background-color .2s ease, color .2s ease, transform .06s ease;
+}
+.menu a:hover{ background:#fff; color: var(--red-600); }
+.menu a:active{ transform: translateY(1px); }
+/* Tandai menu aktif */
+.menu a[aria-current="page"]{
+  color:#fff; background: var(--red); box-shadow: inset 0 -2px 0 rgba(0,0,0,.06);
+}
+
+/* Kalau kamu masih pakai tanda “|” di HTML, biar rapih di HP */
+.menu{ column-gap: 6px; row-gap: 6px; }
+@media(max-width:540px){
+  .menu{ justify-content:center; text-align:center; }
+}
+
+/* ================================
+   LINK & TOMBOL UMUM
+=================================== */
+a{ color: var(--blue); }
+a:hover{ color: var(--blue-600); }
+
+.btn, .contact-form button{
+  display:inline-block; cursor:pointer; user-select:none;
+  padding: 10px 16px; border-radius: 12px;
+  border:1px solid var(--line); background:#fff; color: var(--blue);
+  font-weight:700; text-decoration:none;
+  transition: background-color .2s ease, color .2s ease, transform .06s ease, box-shadow .2s ease;
+}
+.btn:hover, .contact-form button:hover{ background: #f7faff; color: var(--blue-600); box-shadow: var(--shadow); }
+.btn:active, .contact-form button:active{ transform: translateY(1px); }
+
+/* ================================
+   PROFIL: tabel biodata rapi
+=================================== */
+.biodata{
+  width:100%; border-collapse: collapse; margin: 6px 0 14px; font-size:16px;
+}
+.biodata th, .biodata td{
+  padding: 10px 12px; border-bottom:1px solid var(--line); vertical-align: top;
+}
+.biodata th{ width:40%; text-align:left; font-weight:700; color: var(--ink-2); }
+
+/* Responsif table (kalau layar sempit, wrap jadi block tapi tetap cantik) */
+@media(max-width:520px){
+  .biodata, .biodata tbody, .biodata tr, .biodata th, .biodata td{ display:block; width:100% }
+  .biodata th{ margin-top:8px }
+  .biodata td{ padding-top:0 }
+}
+
+/* Foto profil */
+.profile-photo{
+  max-width: 220px; width:100%; height:auto; border-radius: 14px;
+  margin: 0 auto 12px; box-shadow: var(--shadow);
+}
+.profile-figure{ text-align:center; color: var(--muted); }
+
+/* ================================
+   QUOTE
+=================================== */
+blockquote{
+  font-style: italic; color: var(--ink-2);
+  border-left: 5px solid var(--blue);
+  background: #f7fbff;
+  padding: 12px 14px; margin: 16px 0;
+  border-radius: 8px;
+}
+
+/* ================================
+   GALERI (grid adaptif)
+=================================== */
+.gallery{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 sejajar */
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.gallery img{
+  width: 100%;
+  aspect-ratio: 4 / 3;   /* konsisten rapi */
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  display: block;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.gallery img:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}
+
+/* HP: biar tetap enak dibaca */
+@media (max-width: 520px){
+  .gallery{ grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ================================
+   DAFTAR TUGAS (kartu link)
+=================================== */
+.task-list{ list-style:none; padding:0; margin: 10px 0 2px; display:grid; gap: 10px; }
+.task-list a{
+  display:block; text-decoration:none; color: var(--blue);
+  border:1px solid var(--line); background:#fff; border-radius:12px;
+  padding: 10px 12px; font-weight:700; box-shadow: var(--shadow);
+  transition: transform .06s ease, box-shadow .2s ease, color .2s ease, background .2s ease;
+}
+.task-list a:hover{ background: #f7faff; color: var(--blue-600); box-shadow: 0 12px 26px rgba(0,0,0,.08); }
+.task-list a:active{ transform: translateY(1px); }
+
+/* ================================
+   INFO & LINK SOSIAL
+=================================== */
+.contact-info{ margin: 16px 0 10px; font-size: 16px; }
+.contact-info a{ font-weight:700; color: var(--blue); text-decoration:none }
+.contact-info a:hover{ color: var(--blue-600); text-decoration: underline; }
+
+.social-links{ margin-top: 12px; font-size: 16px; }
+.social-links a{ color: var(--blue); font-weight:700; text-decoration:none }
+.social-links a:hover{ color: var(--blue-600); text-decoration: underline }
+
+/* ================================
+   FORM KONTAK
+=================================== */
+.contact-form{ width:100%; max-width:640px; margin-top: 12px; }
+.form-group{ margin-bottom: 12px; }
+label{ display:block; margin-bottom: 6px; font-weight:700; color: var(--ink-2); }
+input[type="text"], input[type="email"], textarea{
+  width:100%; padding: 12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; font:inherit;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+input::placeholder, textarea::placeholder{ color:#9aa3af }
+input:focus, textarea:focus{ border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0,65,171,.08) }
+
+/* tombol submit sudah ikut .btn di atas */
+
+/* ================================
+   FOOTER
+=================================== */
+.footer{
+  max-width: 920px; margin: 18px auto 0;
+  color: var(--muted); font-size: 14px; text-align:center;
+  padding: 12px; border-top:1px solid var(--line);
+}
+
+/* ================================
+   HR KOSMETIK
+=================================== */
+hr[role="presentation"]{ opacity:.9 }
+
+/* ================================
+   UTIL A11Y (screen reader only)
+=================================== */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+
+/* ================================
+   RESPONSIVE TWEAKS
+=================================== */
+@media(max-width: 768px){
+  body{ padding: 16px; }
+  .menu{ padding:10px; }
+  .gallery img{ height: 180px; }
+}
+@media (max-width: 420px){
+  .gallery{ grid-template-columns: 1fr 1fr; }
+  .gallery img{ height: 150px; }
+  .menu{ font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important }
+}
+
+/* ========== Accordion (details/summary) ========== */
+.accordion {
+  border: 1px solid var(--line, #e9ecef);
+  border-radius: 12px;
+  background: #fff;
+  margin: 10px 0 12px;
+  box-shadow: var(--shadow, 0 8px 24px rgba(0,0,0,.06));
+  overflow: hidden;
+}
+
+.accordion > summary {
+  cursor: pointer;
+  list-style: none;           /* hilangkan marker default */
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--blue, #0047ab);
+  background: linear-gradient(180deg, #fff, var(--blue-050, #f2f6ff));
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px;
+}
+.accordion > summary::-webkit-details-marker { display: none; }
+
+.accordion > summary::after {
+  content: "▾";
+  font-size: 14px;
+  color: inherit;
+  transition: transform .2s ease;
+}
+.accordion[open] > summary::after { transform: rotate(180deg); }
+
+.accordion-body {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--line, #e9ecef);
+}
+
+/* Agar h3 di dalam accordion konsisten */
+.accordion-body h3 {
+  margin: 8px 0 6px;
+  font-size: 1rem;
+  color: var(--ink-2, #555);
+}
+
+/* Kompakkan task-list di dalam accordion */
+.accordion .task-list {
+  margin: 6px 0 10px;
+}
+
+/* ========== Accordion ========== */
+.accordion {
+  margin-bottom: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.accordion summary {
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #0047ab;
+  color: white;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease;
+}
+
+.accordion summary:hover {
+  background-color: #003b8f;
+}
+
+.accordion summary::after {
+  content: "▾";
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.accordion[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  padding: 10px 15px;
+  font-size: 14px;
+  background-color: #f1f1f1;
+  border-top: 1px solid #ddd;
+}
+
+.accordion-body ul {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.accordion-body li {
+  margin: 5px 0;
+}
+
+.accordion-body li a {
+  text-decoration: none;
+  color: #0047ab;
+  transition: color 0.3s ease;
+}
+
+.accordion-body li a:hover {
+  color: #d9534f;
+}
+
+.accordion-body em {
+  font-style: italic;
+  color: #666;
+}
+
+/* Optional styling for task lists */
+.task-list {
+  padding-left: 20px;
+}
+
+.task-list li {
+  margin: 5px 0;
+}
+
+.task-list a {
+  color: #0047ab;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.task-list a:hover {
+  color: #d9534f;
+}
+
+footer .footer {
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* Tambahkan warna latar belakang untuk summary */
+.accordion summary {
+  padding: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #007bff;  /* Warna latar belakang biru */
+  color: #0047ab;               /* Teks berwarna putih */
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.accordion summary:hover {
+  background-color: #0056b3;  /* Warna gelap saat di hover */
+}
+
+/* Tambahkan padding agar lebih rapi dan kontras */
+.accordion summary::after {
+  content: " ▼";  /* Tambahkan tanda dropdown */
+  font-size: 20px;
+  float: right;
+}
+
+.accordion[open] summary::after {
+  content: " ▲";  /* Tanda berubah saat dibuka */
+}
+
+/* Penambahan untuk styling di body accordion */
+.accordion-body {
+  padding: 10px;
+  font-size: 14px;
+  background-color: #f1f1f1;
+  border-top: 1px solid #ddd;
+}

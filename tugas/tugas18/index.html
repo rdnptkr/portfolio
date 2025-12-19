@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Pilihan</title>
+    <script type="text/javascript">
+        function tampilkanMenu() {
+            var pilihan = prompt("Pilih Menu:\n[1] Menghitung Kalkulator\n[2] Menghitung Luas Trapesium\n[3] Menghitung Deret");
+            
+            if (pilihan == 1) {
+                kalkulator();
+            } else if (pilihan == 2) {
+                luasTrapesium();
+            } else if (pilihan == 3) {
+                deret();
+            } else {
+                alert("Pilihan tidak valid.");
+            }
+        }
+
+        function kalkulator() {
+            var num1 = prompt("Masukkan angka pertama:");
+            var num2 = prompt("Masukkan angka kedua:");
+            var hasil = Number(num1) + Number(num2);
+            alert("Hasil kalkulasi: " + hasil);
+        }
+
+        function luasTrapesium() {
+            var alas1 = prompt("Masukkan panjang alas 1:");
+            var alas2 = prompt("Masukkan panjang alas 2:");
+            var tinggi = prompt("Masukkan tinggi trapesium:");
+            var luas = ((Number(alas1) + Number(alas2)) * Number(tinggi)) / 2;
+            alert("Luas Trapesium: " + luas);
+        }
+
+        function deret() {
+            var n = prompt("Masukkan jumlah deret:");
+            var deretBilangan = "Deret Bilangan: ";
+            for (var i = 1; i <= n; i++) {
+                deretBilangan += i + " ";
+            }
+            alert(deretBilangan);
+        }
+    </script>
+</head>
+<body>
+    <h1>Selamat Datang di Menu Pilihan</h1>
+    <button onclick="tampilkanMenu()">Pilih Menu</button>
+</body>
+</html>

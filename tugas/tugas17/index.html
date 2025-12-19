@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Mini Kasir Diskon & Reward</title>
+</head>
+<body>
+<script>
+
+var ulang = "y";
+
+while (ulang === "y") {
+
+    alert("== MINI KASIR DISKON & REWARD ==");
+
+    // Input nama & total belanja
+    var nama = prompt("Masukkan nama pelanggan:");
+    var total = parseInt(prompt("Total belanja (Rp): "));
+
+    // Menentukan diskon
+    var diskon = 0;
+
+    if (total >= 500000) {
+        diskon = 20;
+    } else if (total >= 300000) {
+        diskon = 10;
+    } else if (total >= 100000) {
+        diskon = 5;
+    } else {
+        diskon = 0;
+    }
+
+    // Pilihan metode pembayaran
+    var bayar = prompt("Pilih metode pembayaran:\n1. Cash\n2. Dana\n3. Transfer Bank");
+
+    var metode = "";
+    switch (bayar) {
+        case "1":
+            metode = "Cash";
+            break;
+        case "2":
+            metode = "Dana";
+            break;
+        case "3":
+            metode = "Transfer Bank";
+            break;
+        default:
+            metode = "Tidak dikenal";
+    }
+
+    // Hitung total bayar setelah diskon
+    var potongan = total * (diskon / 100);
+    var totalAkhir = total - potongan;
+
+    // Reward berdasarkan tingkat belanja
+    var reward = "";
+    if (total >= 300000) {
+        reward = "3 item reward";
+    } else if (total >= 150000) {
+        reward = "2 item reward";
+    } else if (total >= 50000) {
+        reward = "1 item reward";
+    } else {
+        reward = "Tidak ada reward";
+    }
+
+    document.write("<h2>Struk Belanja</h2>");
+    document.write("<p>Nama Pelanggan : " + nama + "</p>");
+    document.write("<p>Total Belanja : Rp " + total + "</p>");
+    document.write("<p>Diskon : " + diskon + "%</p>");
+    document.write("<p>Total Bayar : Rp " + totalAkhir + "</p>");
+    document.write("<p>Metode Pembayaran : " + metode + "</p>");
+    document.write("<p>Reward: " + reward + "</p>");
+
+    // Menampilkan reward item (gunakan loop)
+    if (reward !== "Tidak ada reward") {
+        var jumlahReward = parseInt(reward.charAt(0)); // mengambil angka depan
+        document.write("<p>Anda mendapatkan reward:</p>");
+        for (var i = 1; i <= jumlahReward; i++) {
+            document.write("🎁 Reward ke-" + i + "<br>");
+        }
+    }
+
+    document.write("<hr>");
+
+    ulang = prompt("Input data pelanggan lain? (y/n)");
+}
+
+document.write("<h3>Terima kasih sudah menggunakan aplikasi Mini Kasir!</h3>");
+
+</script>
+</body>
+</html>

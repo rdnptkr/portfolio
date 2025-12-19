@@ -1,0 +1,162 @@
+<!-- TUGAS LATIHAN MEMBUAT WEBSITE DENGAN ATURAN MENYERTAKAN DIV-CLASS -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Sederhana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #eef2ff);
+      overflow-x: hidden;
+      padding: 20px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    img.profile {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4f46e5;
+      box-shadow: 0 0 20px rgba(79,70,229,0.25);
+      transition: 0.3s ease;
+    }
+
+    img.profile:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 30px rgba(79,70,229,0.35);
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #1e1b4b;
+      margin: 10px 0 6px 0;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    p {
+      color: #4b5563;
+      margin: 4px 0;
+      max-width: 400px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      margin-top: 24px;
+      font-weight: 600;
+      color: #312e81;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 1px;
+      border-bottom: 2px solid #4f46e5;
+      display: inline-block;
+      padding-bottom: 2px;
+    }
+
+    a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      color: #1e1b4b;
+      text-decoration: underline;
+    }
+
+    .skills {
+      list-style: none;
+      padding: 0;
+      margin-top: 12px;
+      width: 250px;
+    }
+
+    .skills li {
+      background: linear-gradient(90deg, #c7d2fe, #a5b4fc);
+      color: #1e1b4b;
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .skills li:hover {
+      background: linear-gradient(90deg, #818cf8, #4f46e5);
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(79,70,229,0.3);
+    }
+
+    /* --- RESPONSIVE UNTUK HP --- */
+    @media (max-width: 600px) {
+      body {
+        padding: 30px 20px;
+      }
+
+      img.profile {
+        width: 100px;
+        height: 100px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      p {
+        font-size: 14px;
+        max-width: 90%;
+      }
+
+      .skills {
+        width: 100%;
+      }
+
+      .skills li {
+        font-size: 14px;
+        padding: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <img src="images/profile.jpg" class="profile" alt="Foto Putra">
+  <p>Foto Saya</p>
+  <h1>Ramadhan Putra AKbar</h1>
+  <p>Seorang Mahasiswa Teknik Informatika yang bersemangat dalam dunia teknologi.</p>
+
+  <div class="section-title">Kontak</div>
+  <p>Email: <a href="mailto:putra10akbar@gmail.com">putra10akbar@gmail.com</a></p>
+  <p>Instagram: <a href="instagram.com/rdnptkr">@rdnptkr</a></p>
+
+  <div class="section-title">Keahlian</div>
+  <ul class="skills">
+    <li>HTML & CSS</li>
+    <li>JavaScript</li>
+    <li>UI/UX Design</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* Reset ringan */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font: 16px/1.6 "Times New Roman", Georgia, serif; /* mirip gaya klasik */
+  color: #222;
+  background: #f2f2f2;
+}
+
+.wrap {
+  width: 900px;               /* lebar konten seperti layout lama */
+  margin: 30px auto;
+  background: #fff;
+  border: 1px solid #cfcfcf;
+  padding: 20px 24px 28px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.03);
+}
+
+/* Header */
+h1 {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+.subtitle {
+  color: #333;
+  margin-bottom: 14px;
+}
+
+/* Garis tipis biru seperti di contoh */
+.line {
+  border: none;
+  height: 3px;
+  background: #2d53a1;
+  margin: 12px 0 16px;
+}
+
+/* Menu bar sederhana dengan pemisah | */
+.menu {
+  border-top: 3px solid #2d53a1;
+  border-bottom: 1px solid #bfbfbf;
+  padding: 8px 0;
+  margin-bottom: 10px;
+}
+.menu a {
+  text-decoration: none;
+  color: #1a1a1a;
+  padding: 0 10px;
+}
+.menu span {
+  color: #6c6c6c;
+}
+
+/* Konten */
+.content p { margin-bottom: 14px; }
+.signature { margin-top: 30px; }
+
+/* Opsional: responsif ringan */
+@media (max-width: 940px) {
+  .wrap { width: 94%; }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Latihan Multimedia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #0047ab;
+        }
+        .content {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .video-container {
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .video-controls {
+            margin-top: 10px;
+        }
+        .video-controls button {
+            padding: 10px;
+            background-color: #0047ab;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        .video-controls button:hover {
+            background-color: #002f6c;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Latihan Multimedia</h1>
+    
+    <!-- Menampilkan Gambar -->
+    <div class="content">
+        <h2>Gambar</h2>
+        <img src="medias/oscar.jpeg" width="300" height="300" alt="Oscar Award" title="Oscar Award">
+    </div>
+
+    <!-- Menampilkan Suara -->
+    <div class="content">
+        <h2>Suara</h2>
+        <embed src="medias/f1_ost.mp3" width="300" height="50" autoplay="false" loop="true" volume="50">
+    </div>
+
+    <!-- Menampilkan Video -->
+    <div class="content">
+        <h2>Video</h2>
+        <div class="video-container">
+            <video id="videoPlayer" width="400" controls>
+                <source src="medias/sinetron_f1.mp4" type="video/mp4">
+                <source src="tugas4/medias/sinetron_f1.ogg" type="video/ogg">
+                Browser Anda tidak mendukung video HTML5.
+            </video>
+
+            <!-- Custom Video Controls -->
+            <div class="video-controls">
+                <button onclick="playPause()">Play / Pause</button>
+                <button onclick="changeSpeed()">Speed (1x / 1.5x / 2x)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById("videoPlayer");
+
+        // Play / Pause toggle function
+        function playPause() {
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        }
+
+        // Change video playback speed
+        function changeSpeed() {
+            let currentSpeed = video.playbackRate;
+            if (currentSpeed === 1) {
+                video.playbackRate = 1.5;
+            } else if (currentSpeed === 1.5) {
+                video.playbackRate = 2;
+            } else {
+                video.playbackRate = 1;
+            }
+        }
+    </script>
+
+</body>
+</html>
+

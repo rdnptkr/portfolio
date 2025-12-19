@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Latihan 3 - Kontrol Video JS</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .wrap { text-align: center; }
+    button { margin: 6px; padding: 10px 14px; cursor: pointer; }
+    video { margin-top: 12px; max-width: 100%; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Latihan 3: Kontrol Video (JavaScript)</h1>
+
+    <button id="btnPlay">Play / Pause</button>
+    <button data-size="560">Big</button>
+    <button data-size="320">Small</button>
+    <button data-size="430">Normal</button>
+
+    <br /><br />
+
+    <video id="videoku" width="532" height="850" controls preload="metadata">
+      <source src="medias/joji.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <script>
+    const video = document.getElementById("videoku");
+    const btnPlay = document.getElementById("btnPlay");
+
+    btnPlay.addEventListener("click", () => {
+      if (video.paused) video.play();
+      else video.pause();
+    });
+
+    document.querySelectorAll("button[data-size]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        video.width = Number(btn.dataset.size);
+      });
+    });
+  </script>
+</body>
+</html>
